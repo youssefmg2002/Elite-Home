@@ -1,0 +1,440 @@
+/* ====== xs =============== */
+@media screen and (min-width: 640px) {
+}
+
+/* ============ md ================ */
+@media screen and (min-width: 768px) {
+  .hero-header {
+    padding-bottom: 64px;
+  }
+
+  .hero-form-wrapper {
+    max-width: 600px;
+  }
+
+  .section-header {
+    max-width: 800px;
+    margin-bottom: 40px;
+  }
+
+  .card-body {
+    padding: 28px 24px;
+  }
+
+  .service-pane-media img {
+    height: 360px;
+  }
+
+  .service-pane-grid {
+    width: 768px;
+  }
+  .testimonials-carousel .carousel-control-prev,
+  .testimonials-carousel .carousel-control-next {
+    display: flex;
+  }
+
+  .testimonial-card {
+    padding: 36px 48px;
+  }
+
+  .section-header {
+    max-width: 800px;
+    margin-bottom: 40px;
+  }
+
+  .testimonial-author {
+    flex-direction: row;
+  }
+
+  /* الكاردز: 2 في الصف */
+  .contact-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* الجزء الثاني: يتحول لصفوف (row) بدل column */
+
+  .contact-form-panel {
+    flex: 1;
+    min-width: 0;
+  }
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+}
+/* ============ lg ================ */
+@media screen and (min-width: 992px) {
+  .fonts-lg-16 {
+    font-size: 16px;
+  }
+  .fonts-lg-18 {
+    font-size: 18px;
+  }
+  .fonts-lg-20 {
+    font-size: 20px;
+  }
+  .fonts-lg-32 {
+    font-size: 32px;
+  }
+  .fonts-lg-46 {
+    font-size: 46px;
+  }
+  .fonts-lg-50 {
+    font-size: 50px;
+  }
+  .fonts-lg-55 {
+    font-size: 55px;
+  }
+
+  /* ===== مشكلة 3: تأثيرات hover / active / show على الروابط ===== */
+  .nav-bar .nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+  }
+
+  .nav-bar .nav-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+    width: 0;
+    height: 0.15rem;
+    background-color: var(--theme-primary-color);
+
+    transition: width 0.3s ease;
+  }
+
+  .nav-bar .nav-link:hover {
+    color: var(--theme-primary-color) !important;
+  }
+
+  .nav-bar .nav-link:hover::before {
+    width: 100%;
+  }
+
+  /* الزرار بتاع "Properties" نفسه (مش بس روابط <a>) لازم ياخد نفس التأثيرات */
+  .nav-bar .dropdown-toggle.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+  }
+
+  .nav-bar .dropdown-toggle.nav-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+    width: 0;
+    height: 0.15rem;
+    background-color: var(--theme-primary-color);
+    transition: width 0.3s ease;
+  }
+
+  .nav-bar .dropdown-toggle.nav-link:hover {
+    color: var(--theme-primary-color) !important;
+  }
+
+  .nav-bar .dropdown-toggle.nav-link:hover::before {
+    width: 100%;
+  }
+
+  /* لما الـ dropdown تكون مفتوحة (.show)، الزرار "Properties" نفسه
+     لازم يبان بنفس شكل active/hover */
+  .nav-bar .dropdown-toggle.nav-link.show {
+    color: var(--theme-primary-color) !important;
+  }
+
+  .nav-bar .dropdown-toggle.nav-link.show::before {
+    width: 100%;
+  }
+
+  .nav-bar .nav-link.active::before {
+    width: 100%;
+  }
+  .nav-bar .nav-link.active {
+    color: var(--theme-primary-color) !important;
+    font-weight: 700;
+  }
+  .fs-lg-4 {
+    font-size: 1.5rem !important;
+  }
+  .nav-link {
+    margin-inline: 16px;
+    margin-block: 0;
+  }
+  .navbar-expand-lg .navbar-nav .nav-link {
+    padding-inline: 0;
+  }
+  #dropdownMenu2 {
+    justify-content: start !important;
+    align-items: center;
+    width: fit-content !important;
+    gap: 5px;
+  }
+  .navbar-collapse {
+    border-top: 0 !important;
+  }
+  .resources-wrapper > div{
+    width: 100%;
+  }
+  .w-lg-100{
+    width: 100% !important;
+  }
+  .resource-card {
+    padding: 16px;
+  }
+
+  .resource-desc {
+    margin-bottom: 10px;
+  }
+
+  .resource-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .resource-card::before {
+    display: block;
+  }
+
+  /* ===== مشكلة 1: Dropdown تمركز في نص الشاشة + 4 أعمدة ===== */
+
+  /* بوتستراب بيحط position:relative على .dropdown بشكل افتراضي،
+     ده بيقطع سلسلة التمركز قبل ما توصل لعرض الشاشة الكامل، فبنلغيها هنا */
+  .navbar .dropdown {
+    position: static;
+  }
+
+  /* الحاوية الكبيرة (نفس عرض النافبار) هي نقطة المرجع الجديدة للتمركز */
+  .navbar > .w-100.container-fluid {
+    position: relative;
+    z-index: 1;
+  }
+  .dropdown-section{
+    background-color: #fff;
+  }
+  
+  .featured-properties-img{
+    width: 65px;
+    height: 65px;
+  }
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    width: 1000px;
+    margin-top: 8px;
+    display: none; /* الحالة الافتراضية: مقفولة */
+    z-index: 1050; /* أعلى من أي stacking context تاني في الصفحة (زي .hero-header) */
+    
+    max-height: calc(100vh - var(--navbar-height, 88px) - 24px);
+    overflow-y: auto;
+  }
+  .dropdown-menu[data-bs-popper]{
+    left: calc((100% - 1000px) / 2);
+    right: calc((100% - 1000px) / 2);
+  }
+  .dropdown-menu h3{
+    font-size: 20px;
+    margin-bottom: 32px;
+  }
+  .dropdown-menu.show {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .location-card{
+    height: 90px !important;
+    flex: none;
+  }
+  /* ====================================================== */
+  :root {
+    --navbar-height: 35px;
+  }
+
+  .hero-header {
+    padding-inline: 32px;
+    padding-top: calc(var(--navbar-height) + 40px);
+    padding-bottom: 0;
+  }
+
+  .hero-text {
+    margin-bottom: 40px;
+    width: 48%;
+  }
+  .hero-desc {
+    font-size: 20px;
+  }
+  .hero-head {
+    font-size: 60px;
+  }
+  /* الكارت بقى بعرضه الطبيعي مش 100%، وبيتمركز في النص */
+  .hero-form-wrapper {
+    width: auto;
+    min-width: 600px;
+    max-width: 900px;
+    padding: 32px;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+    width: 55%;
+  }
+
+  /* ================================= */
+  .section-header {
+    max-width: 900px;
+    margin-bottom: 56px;
+  }
+
+  .section-badge-wrapper {
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  /* الخطوط بتظهر بس من الديسكتوب، نفس التصميم بالظبط */
+  .section-badge-line {
+    display: block;
+  }
+
+  .section-badge {
+    padding: 8px 20px;
+    font-size: 12px;
+  }
+  /* ======================================= */
+  .card-body {
+    padding: 24px;
+  }
+
+  /* ================================= */
+  .tab-content {
+    padding-top: 48px;
+  }
+
+  .service-pane-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  .service-pane-media img {
+    height: 460px;
+  }
+
+  .service-stat-card-left {
+    bottom: -24px;
+    left: -32px;
+    padding: 20px 28px;
+  }
+  .service-stat-card-right {
+    bottom: -24px;
+    right: -32px;
+    padding: 20px 28px;
+  }
+  .service-pane-grid {
+    width: 100%;
+    max-width: 992px;
+  }
+  .contact-main-grid {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .contact-side-col {
+    flex: 0 0 30%;
+    max-width: 30%;
+  }
+  .testimonials-carousel .carousel-control-prev {
+    left: -60px;
+  }
+
+  .testimonials-carousel .carousel-control-next {
+    right: -60px;
+  }
+
+  #testimonials .section-header,
+  #testimonials .section-header,
+  #contact .section-header {
+    max-width: 700px;
+    margin-bottom: 56px;
+  }
+
+  .section-badge-wrapper {
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  /* الخطوط بتكبر أكتر في الديسكتوب */
+  .section-badge-line {
+    width: 100px;
+  }
+
+  .section-badge {
+    padding: 8px 20px;
+    font-size: 12px;
+  }
+
+  .faq-accordion {
+    gap: 20px;
+    max-width: 850px;
+    margin-inline: auto;
+  }
+
+  .faq-accordion .accordion-button {
+    padding: 24px 28px;
+  }
+
+  .contact-cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .circle-effect,
+  .sm-circle-effect {
+    display: block;
+  }
+
+  .site-footer {
+    padding-right: 32px;
+  }
+}
+
+@media screen and (max-width: 991.98px) {
+  .dropdown-menu {
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    transform: none;
+  }
+
+  /* ===== مشكلة 2: في الموبايل، الـ scroll لازم يحصل جوه navbar-collapse
+     نفسها (مش الصفحة)، لأن هنا الـ dropdown مش position:absolute
+     زي الديسكتوب، فهي بتدفع طول .navbar-collapse كله لتحت ===== */
+  .navbar-collapse {
+    max-height: calc(100vh - var(--navbar-height, 76px));
+    overflow-y: auto;
+  }
+}
+
+/* ============ xl ================ */
+@media screen and (min-width: 1280px) {
+  .dropdown-menu {
+    width: 1200px;
+  }
+  .dropdown-menu[data-bs-popper]{
+    left: calc((100% - 1200px) / 2);
+    right: calc((100% - 1200px) / 2);
+  }
+  .hero-form-wrapper {
+    max-width: 900px;
+  }
+  .service-pane-grid {
+    width: 1150px;
+    max-width: 1150px;
+  }
+
+}
